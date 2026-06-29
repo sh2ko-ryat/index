@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ツール</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Noto+Sans+JP:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf9f5;
+    --text:#141413;
+    --accent:#d97757;
+    --gray:#b0aea5;
+    --gray-light:#e8e6dc;
+    --male:#1368CF;
+    --female:#7549D7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Noto Sans JP',sans-serif;
+    line-height:1.6;
+    padding:20px 16px 60px;
+  }
+  .wrap{max-width:520px;margin:0 auto}
+  h1{
+    font-family:'Poppins',Arial,sans-serif;
+    font-weight:600;
+    font-size:1.15rem;
+    letter-spacing:.01em;
+    margin-bottom:4px;
+  }
+  .sub{font-size:.8rem;color:var(--gray);margin-bottom:24px}
+  .note{
+    font-size:.72rem;color:var(--accent);
+    border:1px solid var(--gray-light);
+    border-radius:6px;padding:6px 10px;margin-bottom:24px;
+    background:#fff;
+  }
+  section{margin-bottom:26px}
+  .label{
+    font-family:'Poppins',Arial,sans-serif;
+    font-weight:500;font-size:.72rem;
+    text-transform:none;letter-spacing:.04em;
+    color:var(--gray);margin-bottom:8px;display:block;
+  }
+  .heading-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  select{
+    width:100%;
+    font-family:'Noto Sans JP',sans-serif;
+    font-size:.95rem;
+    color:var(--text);
+    background:#fff;
+    border:1px solid var(--gray-light);
+    border-radius:8px;
+    padding:11px 12px;
+    appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'><path d='M2 4l4 4 4-4' stroke='%23b0aea5' stroke-width='1.5' fill='none'/></svg>");
+    background-repeat:no-repeat;
+    background-position:right 12px center;
+  }
+  select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .gender-chip{
+    display:inline-flex;align-items:center;gap:6px;
+    font-family:'Poppins',Arial,sans-serif;font-size:.8rem;font-weight:500;
+    padding:5px 12px;border-radius:999px;margin-top:10px;
+    border:1px solid var(--gray-light);background:#fff;
+  }
+  .dot{width:9px;height:9px;border-radius:50%}
+  .part-row{margin-bottom:8px}
+  .part-row .part-sel{width:100%}
+  .add-hint{font-size:.72rem;color:var(--gray);margin-top:4px}
+  .sel-item{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--gray-light)}
+  .sel-no{font-variant-numeric:tabular-nums;color:var(--gray);font-size:.82rem;white-space:nowrap;min-width:46px}
+  .sel-g{width:8px;height:8px;border-radius:50%;flex:none}
+  .sel-t{flex:1;font-size:.92rem}
+  .sel-x{color:var(--accent);font-size:.74rem;white-space:nowrap}
+  .sel-del{background:none;border:none;color:var(--gray);font-size:1.1rem;cursor:pointer;padding:2px 6px;line-height:1;flex:none}
+  .sel-empty{font-size:.86rem;color:var(--gray);opacity:.7;padding:6px 4px}
+  .tbl-row{cursor:pointer}
+  .tbl-row:active{background:var(--gray-light)}
+  .toast{
+    position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+    display:flex;align-items:center;gap:14px;
+    background:var(--text);color:#fff;border-radius:10px;
+    padding:10px 14px;font-size:.86rem;box-shadow:0 4px 16px rgba(20,20,19,.25);
+    white-space:nowrap;z-index:60;
+  }
+  .toast-undo{
+    background:none;border:none;color:var(--accent);font-weight:600;
+    font-size:.86rem;cursor:pointer;padding:2px 4px;
+  }
+  .outputs{margin-top:30px}
+  .out-card{
+    background:#fff;border:1px solid var(--gray-light);border-radius:10px;
+    padding:14px 14px 12px;margin-bottom:14px;
+  }
+  .out-head{
+    display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;
+  }
+  .out-title{font-family:'Poppins',Arial,sans-serif;font-weight:600;font-size:.85rem}
+  .copy-btn{
+    font-family:'Poppins',Arial,sans-serif;font-weight:500;font-size:.78rem;
+    color:#fff;background:var(--accent);border:none;border-radius:7px;
+    padding:7px 16px;cursor:pointer;
+  }
+  .copy-btn:active{opacity:.8}
+  .copy-btn.copied{background:var(--text)}
+  textarea.out{
+    font-family:'Noto Sans JP',sans-serif;font-size:.92rem;white-space:pre-wrap;
+    word-break:break-word;color:var(--text);width:100%;border:none;background:transparent;
+    resize:none;overflow:hidden;padding:0;line-height:1.6;display:block;
+  }
+  textarea.out:focus{outline:none}
+  textarea.out::placeholder{color:var(--gray);opacity:.55}
+  .empty-note{font-size:.74rem;color:var(--gray);margin-top:6px}
+  .demo-tag{
+    font-family:'Poppins',Arial,sans-serif;font-size:.62rem;color:var(--gray);
+    text-align:center;margin-top:36px;letter-spacing:.08em;
+  }
+  .table-btn{
+    margin-top:14px;width:100%;
+    font-family:'Poppins',Arial,sans-serif;font-weight:500;font-size:.8rem;
+    color:var(--text);background:#fff;border:1px solid var(--gray-light);
+    border-radius:8px;padding:11px;cursor:pointer;
+  }
+  .table-btn:active{background:var(--gray-light)}
+  .overlay{
+    position:fixed;inset:0;background:rgba(20,20,19,.32);
+    display:flex;align-items:flex-end;justify-content:center;z-index:50;
+  }
+  .modal{
+    position:relative;
+    background:var(--bg);width:100%;max-width:520px;max-height:82vh;
+    border-radius:14px 14px 0 0;padding:14px 16px 16px;display:flex;flex-direction:column;
+  }
+  .modal-head{position:relative;display:flex;justify-content:center;align-items:center;min-height:36px;margin-bottom:10px}
+  .modal-head .out-title{text-align:center}
+  .close-x{
+    position:absolute;right:-4px;top:50%;transform:translateY(-50%);
+    background:none;border:none;font-size:1.4rem;color:var(--gray);cursor:pointer;
+    line-height:1;padding:6px 10px;
+  }
+  .tbl-search{
+    width:100%;font-family:'Noto Sans JP',sans-serif;font-size:.9rem;
+    border:1px solid var(--gray-light);border-radius:8px;padding:9px 12px;margin-bottom:10px;background:#fff;
+  }
+  .tbl-search:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .tbl-scroll{overflow-y:auto;flex:1}
+  table{width:100%;border-collapse:collapse;font-size:.85rem}
+  thead th{
+    position:sticky;top:0;background:var(--bg);
+    font-family:'Poppins',Arial,sans-serif;font-weight:500;font-size:.72rem;
+    color:var(--gray);text-align:left;padding:6px 10px;white-space:nowrap;
+    border-bottom:1px solid var(--gray-light);
+  }
+  tbody td{padding:9px 10px;border-bottom:1px solid var(--gray-light);vertical-align:top}
+  tbody td:first-child{font-variant-numeric:tabular-nums;color:var(--gray);white-space:nowrap}
+  thead th:last-child, tbody td:last-child{white-space:nowrap;text-align:right;width:1%}
+  thead th:nth-child(2), tbody td:nth-child(2){text-align:center}
+  .g-dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+  .x-mark{color:var(--accent);font-size:.78rem;white-space:nowrap}
+  .tbl-note{font-size:.68rem;color:var(--gray);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 style="display:none">ツール</h1>
+
+  <section>
+    <span class="label">見出し</span>
+    <div class="heading-grid">
+      <select id="station"><option value="">駅</option></select>
+      <select id="home"><option value="">ホーム</option></select>
+      <select id="type"><option value="">種別</option></select>
+      <select id="dest"><option value="">行先</option></select>
+    </div>
+    <div id="genderChip" class="gender-chip" style="display:none">
+      <span class="dot" id="genderDot"></span><span id="genderText"></span>
+    </div>
+  </section>
+
+  <section>
+    <span class="label">パーツ</span>
+    <div id="selectedList"></div>
+    <button id="openTable" class="table-btn">追加</button>
+  </section>
+
+  <div class="outputs">
+    <div class="out-card">
+      <div class="out-head">
+        <span class="out-title">X</span>
+        <button class="copy-btn" data-target="xout">コピー</button>
+      </div>
+      <textarea class="out" id="xout" readonly rows="1" placeholder="駅とパーツを選ぶと、X用の投稿文が表示されます。"></textarea>
+    </div>
+    <div class="out-card">
+      <div class="out-head">
+        <span class="out-title">Instagram</span>
+        <button class="copy-btn" data-target="igout">コピー</button>
+      </div>
+      <textarea class="out" id="igout" readonly rows="1" placeholder="駅とパーツを選ぶと、Instagram用のラベルが表示されます。"></textarea>
+    </div>
+  </div>
+
+  </div>
+</div>
+
+<div id="tableOverlay" class="overlay" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="out-title" id="selCount">0件</span>
+      <button id="closeTable" class="close-x" aria-label="閉じる">×</button>
+    </div>
+    <input id="tableSearch" class="tbl-search" type="text" placeholder="文面・番号で絞り込み">
+    <div class="tbl-scroll">
+      <table id="refTable">
+        <thead style="display:none"><tr><th>No.</th><th>性別</th><th>パーツ</th><th>X</th></tr></thead>
+        <tbody></tbody>      </table>
+    </div>
+    <div id="toast" class="toast" style="display:none">
+      <span id="toastText">追加しました</span>
+      <button id="toastUndo" class="toast-undo">削除</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- 本番データ ----
+const STATIONS={
+  "西武新宿":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"女性"},{h:"3番ホーム",g:"女性"}],
+  "高田馬場":[{h:"3番ホーム",g:"男性"},{h:"5番ホーム",g:"女性"}],
+  "下落合":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"男性"}],
+  "中井":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "新井薬師前":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "沼袋":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "野方":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "都立家政":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "鷺ノ宮":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"女性"}],
+  "下井草":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "井荻":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "上井草":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "上石神井":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"女性"},{h:"4番ホーム",g:"女性"}],
+  "武蔵関":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "東伏見":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"男性"}],
+  "西武柳沢":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"女性"}],
+  "田無":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"女性"},{h:"3番ホーム",g:"男性"},{h:"4番ホーム",g:"男性"}],
+  "花小金井":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "小平":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"女性"},{h:"4番ホーム",g:"女性"}],
+  "久米川":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "東村山":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"女性"},{h:"3番ホーム",g:"男性"},{h:"4番ホーム",g:"男性"},{h:"5番ホーム",g:"男性"},{h:"6番ホーム",g:"女性"}],
+  "所沢":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"女性"},{h:"4番ホーム",g:"男性"},{h:"5番ホーム",g:"男性"}],
+  "航空公園":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "新所沢":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"女性"},{h:"4番ホーム",g:"女性"}],
+  "入曽":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "狭山市":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "新狭山":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "南大塚":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "本川越":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"女性"},{h:"4番ホーム",g:"女性"}],
+  "萩山":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"女性"}],
+  "小川":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"女性"},{h:"4番ホーム",g:"男性"}],
+  "東大和市":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "玉川上水":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"女性"},{h:"4番ホーム",g:"女性"}],
+  "武蔵砂川":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"男性"}],
+  "西武立川":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "拝島":[{h:"6番ホーム",g:"女性"},{h:"7番ホーム",g:"女性"}],
+  "国分寺":[{h:"5番ホーム",g:"女性"},{h:"7番ホーム",g:"女性"}],
+  "恋ヶ窪":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "鷹の台":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"男性"}],
+  "西武園":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"女性"},{h:"3番ホーム",g:"女性"}],
+  "一橋学園":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "青梅街道":[{h:"ホーム番号なし",g:"女性"}],
+  "八坂":[{h:"ホーム番号なし",g:"女性"}],
+  "武蔵大和":[{h:"ホーム番号なし",g:"女性"}],
+  "多摩湖":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"女性"},{h:"3番ホーム",g:"ー"}],
+  "武蔵境":[{h:"3番ホーム",g:"女性"},{h:"4番ホーム",g:"女性"}],
+  "池袋":[{h:"1番ホーム",g:"ー"},{h:"2番ホーム",g:"女性"},{h:"3番ホーム",g:"女性"},{h:"4番ホーム",g:"女性"},{h:"5番ホーム",g:"女性"},{h:"6番ホーム",g:"女性"},{h:"7番ホーム",g:"女性"},{h:"特急ホーム",g:"ー"}],
+  "椎名町":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"男性"}],
+  "東長崎":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"女性"},{h:"4番ホーム",g:"女性"}],
+  "江古田":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "桜台":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "練馬":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"女性"},{h:"4番ホーム",g:"女性"}],
+  "中村橋":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "富士見台":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "練馬高野台":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "石神井公園":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"女性"},{h:"4番ホーム",g:"女性"}],
+  "大泉学園":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"男性"}],
+  "保谷":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"女性"}],
+  "ひばりヶ丘":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"女性"},{h:"4番ホーム",g:"女性"}],
+  "東久留米":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"男性"}],
+  "清瀬":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"女性"},{h:"3番ホーム",g:"男性"},{h:"4番ホーム",g:"男性"}],
+  "秋津":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "西所沢":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"男性"},{h:"4番ホーム",g:"女性"}],
+  "小手指":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"女性"},{h:"3番ホーム",g:"男性"},{h:"4番ホーム",g:"男性"}],
+  "狭山ヶ丘":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "武蔵藤沢":[{h:"1番ホーム",g:"男性"},{h:"2番ホーム",g:"女性"}],
+  "稲荷山公園":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"男性"}],
+  "入間市":[{h:"2番ホーム",g:"男性"},{h:"3番ホーム",g:"男性"},{h:"4番ホーム",g:"女性"},{h:"5番ホーム",g:"女性"}],
+  "仏子":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"男性"}],
+  "元加治":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"男性"}],
+  "飯能":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"女性"},{h:"3番ホーム",g:"女性"},{h:"4番ホーム",g:"女性"},{h:"5番ホーム",g:"女性"}],
+  "東飯能":[{h:"ホーム番号なし",g:"女性"}],
+  "西武秩父":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"女性"},{h:"3番ホーム",g:"女性"}],
+  "新桜台":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"男性"}],
+  "下山口":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"女性"}],
+  "西武球場前":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"女性"},{h:"3番ホーム",g:"女性"},{h:"4番ホーム",g:"女性"},{h:"5番ホーム",g:"女性"},{h:"6番ホーム",g:"女性"},{h:"7番ホーム",g:"ー"},{h:"8番ホーム",g:"ー"}],
+  "豊島園":[{h:"1番ホーム",g:"女性"},{h:"2番ホーム",g:"男性"}],
+};
+const TYPES=[["各駅停車","各停"],["準急","準急"],["通勤準急","通準"],["快速","快速"],["急行","急行"],["通勤急行","通急"],["Fライナー 快速急行","F快急"],["Sトレイン","Sトレイン"],["特急","特急"],["拝島ライナー","拝島ライナー"],["通過","通過"],["回送","回送"],["臨時","臨時"],["貨物","貨物"],["当駅止まり","当駅止まり"],["（空白）",""]];
+const DESTS=["西武新宿ゆき","上石神井ゆき","田無ゆき","小平ゆき","所沢ゆき","新所沢ゆき","本川越ゆき","玉川上水ゆき","拝島ゆき","国分寺ゆき","萩山ゆき","多摩湖ゆき","西武園ゆき","池袋ゆき","豊島園ゆき","石神井公園ゆき","保谷ゆき","清瀬ゆき","西所沢ゆき","小手指ゆき","飯能ゆき","吾野ゆき","西武秩父ゆき","三峰口・長瀞ゆき","三峰口ゆき","西武球場前ゆき","小竹向原ゆき","豊洲ゆき","新木場ゆき","武蔵小杉ゆき","元住吉ゆき","菊名ゆき","横浜ゆき","渋谷・横浜方面 元町・中華街ゆき","是政ゆき"];
+const PARTS=[{no:1,g:"男性",t:"間もなく、1番ホームに電車がまいります。",hide:false},
+{no:2,g:"女性",t:"間もなく、1番ホームに電車がまいります。",hide:false},
+{no:3,g:"男性",t:"間もなく、2番ホームに電車がまいります。",hide:false},
+{no:4,g:"女性",t:"間もなく、2番ホームに電車がまいります。",hide:false},
+{no:5,g:"男性",t:"間もなく、3番ホームに電車がまいります。",hide:false},
+{no:6,g:"女性",t:"間もなく、3番ホームに電車がまいります。",hide:false},
+{no:7,g:"男性",t:"間もなく、4番ホームに電車がまいります。",hide:false},
+{no:8,g:"女性",t:"間もなく、4番ホームに電車がまいります。",hide:false},
+{no:9,g:"男性",t:"間もなく、5番ホームに電車がまいります。",hide:false},
+{no:10,g:"女性",t:"間もなく、5番ホームに電車がまいります。",hide:false},
+{no:11,g:"女性",t:"間もなく、6番ホームに電車がまいります。",hide:false},
+{no:12,g:"女性",t:"間もなく、7番ホームに電車がまいります。",hide:false},
+{no:13,g:"男性",t:"黄色い点字ブロックの内側までお下がりください。",hide:false},
+{no:14,g:"女性",t:"黄色い点字ブロックの内側までお下がりください。",hide:false},
+{no:15,g:"男性",t:"この電車にはお乗りになれません。",hide:false},
+{no:16,g:"女性",t:"この電車にはお乗りになれません。",hide:false},
+{no:17,g:"男性",t:"1番ホーム、ご注意ください。",hide:false},
+{no:18,g:"女性",t:"1番ホーム、ご注意ください。",hide:false},
+{no:19,g:"男性",t:"2番ホーム、ご注意ください。",hide:false},
+{no:20,g:"女性",t:"2番ホーム、ご注意ください。",hide:false},
+{no:21,g:"男性",t:"3番ホーム、ご注意ください。",hide:false},
+{no:22,g:"女性",t:"3番ホーム、ご注意ください。",hide:false},
+{no:23,g:"男性",t:"4番ホーム、ご注意ください。",hide:false},
+{no:24,g:"女性",t:"4番ホーム、ご注意ください。",hide:false},
+{no:25,g:"女性",t:"5番ホーム、ご注意ください。",hide:false},
+{no:26,g:"女性",t:"6番ホーム、ご注意ください。",hide:false},
+{no:27,g:"女性",t:"7番ホーム、ご注意ください。",hide:false},
+{no:28,g:"男性",t:"電車がまいります。",hide:true},
+{no:29,g:"女性",t:"電車がまいります。",hide:true},
+{no:30,g:"男性",t:"電車が通過します。",hide:true},
+{no:31,g:"女性",t:"電車が通過します。",hide:true},
+{no:32,g:"男性",t:"危ないですから、\\n黄色い点字ブロックの内側までお下がりください。",hide:true},
+{no:33,g:"女性",t:"危ないですから、\\n黄色い点字ブロックの内側までお下がりください。",hide:true},
+{no:34,g:"男性",t:"間もなく、1番ホームに",hide:true},
+{no:35,g:"女性",t:"間もなく、1番ホームに",hide:true},
+{no:36,g:"男性",t:"間もなく、2番ホームに",hide:true},
+{no:37,g:"女性",t:"間もなく、2番ホームに",hide:true},
+{no:38,g:"男性",t:"間もなく、3番ホームに",hide:true},
+{no:39,g:"女性",t:"間もなく、3番ホームに",hide:true},
+{no:40,g:"男性",t:"間もなく、4番ホームに",hide:true},
+{no:41,g:"女性",t:"間もなく、4番ホームに",hide:true},
+{no:42,g:"男性",t:"間もなく、5番ホームに",hide:true},
+{no:43,g:"女性",t:"間もなく、5番ホームに",hide:true},
+{no:44,g:"女性",t:"間もなく、6番ホームに",hide:true},
+{no:45,g:"女性",t:"間もなく、7番ホームに",hide:true},
+{no:46,g:"女性",t:"間もなく",hide:true},
+{no:47,g:"男性",t:"各駅停車",hide:true},
+{no:48,g:"女性",t:"各駅停車",hide:true},
+{no:49,g:"男性",t:"準急",hide:true},
+{no:50,g:"女性",t:"準急",hide:true},
+{no:51,g:"女性",t:"通勤準急",hide:true},
+{no:52,g:"男性",t:"快速",hide:true},
+{no:53,g:"女性",t:"快速",hide:true},
+{no:54,g:"男性",t:"急行",hide:true},
+{no:55,g:"女性",t:"急行",hide:true},
+{no:56,g:"男性",t:"通勤急行",hide:true},
+{no:57,g:"女性",t:"通勤急行",hide:true},
+{no:58,g:"男性",t:"快速急行",hide:true},
+{no:59,g:"女性",t:"快速急行",hide:true},
+{no:60,g:"男性",t:"Fライナー 快速急行",hide:true},
+{no:61,g:"女性",t:"Fライナー 快速急行",hide:true},
+{no:62,g:"男性",t:"Sトレイン",hide:true},
+{no:63,g:"女性",t:"Sトレイン",hide:true},
+{no:64,g:"男性",t:"特急",hide:true},
+{no:65,g:"女性",t:"特急",hide:true},
+{no:66,g:"男性",t:"拝島ライナー",hide:true},
+{no:67,g:"女性",t:"拝島ライナー",hide:true},
+{no:68,g:"男性",t:"西武新宿ゆきが",hide:true},
+{no:69,g:"女性",t:"西武新宿ゆきが",hide:true},
+{no:70,g:"男性",t:"上石神井ゆきが",hide:true},
+{no:71,g:"女性",t:"上石神井ゆきが",hide:true},
+{no:72,g:"男性",t:"田無ゆきが",hide:true},
+{no:73,g:"女性",t:"田無ゆきが",hide:true},
+{no:74,g:"女性",t:"小平ゆきが",hide:true},
+{no:75,g:"男性",t:"所沢ゆきが",hide:true},
+{no:76,g:"女性",t:"所沢ゆきが",hide:true},
+{no:77,g:"男性",t:"新所沢ゆきが",hide:true},
+{no:78,g:"女性",t:"新所沢ゆきが",hide:true},
+{no:79,g:"男性",t:"本川越ゆきが",hide:true},
+{no:80,g:"女性",t:"本川越ゆきが",hide:true},
+{no:81,g:"男性",t:"玉川上水ゆきが",hide:true},
+{no:82,g:"女性",t:"玉川上水ゆきが",hide:true},
+{no:83,g:"男性",t:"拝島ゆきが",hide:true},
+{no:84,g:"女性",t:"拝島ゆきが",hide:true},
+{no:85,g:"男性",t:"国分寺ゆきが",hide:true},
+{no:86,g:"女性",t:"国分寺ゆきが",hide:true},
+{no:87,g:"男性",t:"萩山ゆきが",hide:true},
+{no:88,g:"女性",t:"萩山ゆきが",hide:true},
+{no:89,g:"男性",t:"多摩湖ゆきが",hide:true},
+{no:90,g:"女性",t:"多摩湖ゆきが",hide:true},
+{no:91,g:"男性",t:"西武園ゆきが",hide:true},
+{no:92,g:"女性",t:"西武園ゆきが",hide:true},
+{no:93,g:"男性",t:"池袋ゆきが",hide:true},
+{no:94,g:"女性",t:"池袋ゆきが",hide:true},
+{no:95,g:"男性",t:"豊島園ゆきが",hide:true},
+{no:96,g:"女性",t:"豊島園ゆきが",hide:true},
+{no:97,g:"男性",t:"石神井公園ゆきが",hide:true},
+{no:98,g:"女性",t:"石神井公園ゆきが",hide:true},
+{no:99,g:"男性",t:"保谷ゆきが",hide:true},
+{no:100,g:"女性",t:"保谷ゆきが",hide:true},
+{no:101,g:"男性",t:"清瀬ゆきが",hide:true},
+{no:102,g:"女性",t:"清瀬ゆきが",hide:true},
+{no:103,g:"女性",t:"西所沢ゆきが",hide:true},
+{no:104,g:"男性",t:"小手指ゆきが",hide:true},
+{no:105,g:"女性",t:"小手指ゆきが",hide:true},
+{no:106,g:"男性",t:"飯能ゆきが",hide:true},
+{no:107,g:"女性",t:"飯能ゆきが",hide:true},
+{no:108,g:"女性",t:"吾野ゆきが",hide:true},
+{no:109,g:"男性",t:"西武秩父ゆきが",hide:true},
+{no:110,g:"女性",t:"西武秩父ゆきが",hide:true},
+{no:111,g:"女性",t:"三峰口ゆきが",hide:true},
+{no:112,g:"女性",t:"長瀞ゆきが",hide:true},
+{no:113,g:"男性",t:"西武球場前ゆきが",hide:true},
+{no:114,g:"女性",t:"西武球場前ゆきが",hide:true},
+{no:115,g:"女性",t:"小竹向原ゆきが",hide:true},
+{no:116,g:"女性",t:"豊洲ゆきが",hide:true},
+{no:117,g:"男性",t:"新木場ゆきが",hide:true},
+{no:118,g:"女性",t:"新木場ゆきが",hide:true},
+{no:119,g:"女性",t:"武蔵小杉ゆきが",hide:true},
+{no:120,g:"女性",t:"元住吉ゆきが",hide:true},
+{no:121,g:"女性",t:"菊名ゆきが",hide:true},
+{no:122,g:"女性",t:"横浜ゆきが",hide:true},
+{no:123,g:"男性",t:"渋谷・横浜方面 元町・中華街ゆきが",hide:true},
+{no:124,g:"女性",t:"渋谷・横浜方面 元町・中華街ゆきが",hide:true},
+{no:125,g:"女性",t:"是政ゆきが",hide:true},
+{no:126,g:"男性",t:"4両編成でまいります。",hide:true},
+{no:127,g:"女性",t:"4両編成でまいります。",hide:true},
+{no:128,g:"男性",t:"6両編成でまいります。",hide:true},
+{no:129,g:"女性",t:"6両編成でまいります。",hide:true},
+{no:130,g:"男性",t:"7両編成でまいります。",hide:true},
+{no:131,g:"女性",t:"7両編成でまいります。",hide:true},
+{no:132,g:"男性",t:"8両編成でまいります。",hide:true},
+{no:133,g:"女性",t:"8両編成でまいります。",hide:true},
+{no:134,g:"男性",t:"10両編成でまいります。",hide:true},
+{no:135,g:"女性",t:"10両編成でまいります。",hide:true},
+{no:136,g:"男性",t:"この駅どまりの電車がまいります。",hide:true},
+{no:137,g:"女性",t:"この駅どまりの電車がまいります。",hide:true},
+{no:138,g:"男性",t:"黄色い点字ブロックの内側でお待ちください。",hide:true},
+{no:139,g:"女性",t:"黄色い点字ブロックの内側でお待ちください。",hide:true},
+{no:140,g:"男性",t:"The local train",hide:true},
+{no:141,g:"女性",t:"The local train",hide:true},
+{no:142,g:"男性",t:"The semi express train",hide:true},
+{no:143,g:"女性",t:"The semi express train",hide:true},
+{no:144,g:"女性",t:"The commuter semi express train",hide:true},
+{no:145,g:"男性",t:"The rapid train",hide:true},
+{no:146,g:"女性",t:"The rapid train",hide:true},
+{no:147,g:"男性",t:"The express train",hide:true},
+{no:148,g:"女性",t:"The express train",hide:true},
+{no:149,g:"男性",t:"The commuter express train",hide:true},
+{no:150,g:"女性",t:"The commuter express train",hide:true},
+{no:151,g:"男性",t:"The rapid express train ",hide:true},
+{no:152,g:"女性",t:"The rapid express train ",hide:true},
+{no:153,g:"男性",t:"The rapid express train F-liner",hide:true},
+{no:154,g:"女性",t:"The rapid express train F-liner",hide:true},
+{no:155,g:"男性",t:"The S-train",hide:true},
+{no:156,g:"女性",t:"The S-train",hide:true},
+{no:157,g:"男性",t:"The limited express train",hide:true},
+{no:158,g:"女性",t:"The limited express train",hide:true},
+{no:159,g:"男性",t:"The Haijima-liner",hide:true},
+{no:160,g:"女性",t:"The Haijima-liner",hide:true},
+{no:161,g:"男性",t:"bound for",hide:true},
+{no:162,g:"女性",t:"bound for",hide:true},
+{no:163,g:"男性",t:"Seibu-Shinjuku",hide:true},
+{no:164,g:"女性",t:"Seibu-Shinjuku",hide:true},
+{no:165,g:"男性",t:"Kami-Shakuji",hide:true},
+{no:166,g:"女性",t:"Kami-Shakuji",hide:true},
+{no:167,g:"男性",t:"Tanashi",hide:true},
+{no:168,g:"女性",t:"Tanashi",hide:true},
+{no:169,g:"女性",t:"Kodaira",hide:true},
+{no:170,g:"男性",t:"Higashi-Murayama",hide:true},
+{no:171,g:"女性",t:"Higashi-Murayama",hide:true},
+{no:172,g:"男性",t:"Tokorozawa",hide:true},
+{no:173,g:"女性",t:"Tokorozawa",hide:true},
+{no:174,g:"男性",t:"Shin-Tokorozawa",hide:true},
+{no:175,g:"女性",t:"Shin-Tokorozawa",hide:true},
+{no:176,g:"男性",t:"Hon-Kawagoe",hide:true},
+{no:177,g:"女性",t:"Hon-Kawagoe",hide:true},
+{no:178,g:"男性",t:"Tamagawa-josui",hide:true},
+{no:179,g:"女性",t:"Tamagawa-josui",hide:true},
+{no:180,g:"男性",t:"Haijima",hide:true},
+{no:181,g:"女性",t:"Haijima",hide:true},
+{no:182,g:"男性",t:"Kokubunji",hide:true},
+{no:183,g:"女性",t:"Kokubunji",hide:true},
+{no:184,g:"男性",t:"Hagiyama",hide:true},
+{no:185,g:"女性",t:"Hagiyama",hide:true},
+{no:186,g:"男性",t:"Tamako",hide:true},
+{no:187,g:"女性",t:"Tamako",hide:true},
+{no:188,g:"男性",t:"Seibuen",hide:true},
+{no:189,g:"女性",t:"Seibuen",hide:true},
+{no:190,g:"男性",t:"Ikebukuro",hide:true},
+{no:191,g:"女性",t:"Ikebukuro",hide:true},
+{no:192,g:"男性",t:"Toshimaen",hide:true},
+{no:193,g:"女性",t:"Toshimaen",hide:true},
+{no:194,g:"男性",t:"Shakuji-koen",hide:true},
+{no:195,g:"女性",t:"Shakuji-koen",hide:true},
+{no:196,g:"男性",t:"Hoya",hide:true},
+{no:197,g:"女性",t:"Hoya",hide:true},
+{no:198,g:"男性",t:"Kiyose",hide:true},
+{no:199,g:"女性",t:"Kiyose",hide:true},
+{no:200,g:"女性",t:"Nishi-Tokorozawa",hide:true},
+{no:201,g:"女性",t:"Kotesashi",hide:true},
+{no:202,g:"男性",t:"Kotesashi",hide:true},
+{no:203,g:"女性",t:"Hanno",hide:true},
+{no:204,g:"男性",t:"Hanno",hide:true},
+{no:205,g:"女性",t:"Agano",hide:true},
+{no:206,g:"男性",t:"Seibu-Chichibu",hide:true},
+{no:207,g:"女性",t:"Seibu-Chichibu",hide:true},
+{no:208,g:"男性",t:"Mitsumineguchi",hide:true},
+{no:209,g:"女性",t:"Nagatoro",hide:true},
+{no:210,g:"男性",t:"Seibukyujo-mae",hide:true},
+{no:211,g:"女性",t:"Seibukyujo-mae",hide:true},
+{no:212,g:"女性",t:"Kotake-Mukaihara",hide:true},
+{no:213,g:"女性",t:"Toyosu",hide:true},
+{no:214,g:"男性",t:"Shin-Kiba",hide:true},
+{no:215,g:"女性",t:"Shin-Kiba",hide:true},
+{no:216,g:"女性",t:"Musashi-Kosugi",hide:true},
+{no:217,g:"女性",t:"Motosumiyoshi",hide:true},
+{no:218,g:"女性",t:"Kikuna",hide:true},
+{no:219,g:"女性",t:"Yokohama",hide:true},
+{no:220,g:"男性",t:"Motomachi-Chukagai",hide:true},
+{no:221,g:"女性",t:"Motomachi-Chukagai",hide:true},
+{no:222,g:"女性",t:"Koremasa",hide:true},
+{no:223,g:"男性",t:"Your attension please.",hide:true},
+{no:224,g:"女性",t:"Your attension please.",hide:true},
+{no:225,g:"男性",t:"The train is passing through",hide:true},
+{no:226,g:"女性",t:"The train is passing through",hide:true},
+{no:227,g:"男性",t:"The train is arrive at",hide:true},
+{no:228,g:"女性",t:"The train is arrive at",hide:true},
+{no:229,g:"男性",t:"is arrive at",hide:true},
+{no:230,g:"女性",t:"is arrive at",hide:true},
+{no:231,g:"男性",t:"track 1.",hide:true},
+{no:232,g:"女性",t:"track 1.",hide:true},
+{no:233,g:"男性",t:"track 2.",hide:true},
+{no:234,g:"女性",t:"track 2.",hide:true},
+{no:235,g:"男性",t:"track 3.",hide:true},
+{no:236,g:"女性",t:"track 3.",hide:true},
+{no:237,g:"男性",t:"track 4.",hide:true},
+{no:238,g:"女性",t:"track 4.",hide:true},
+{no:239,g:"男性",t:"track 5.",hide:true},
+{no:240,g:"女性",t:"track 5.",hide:true},
+{no:241,g:"女性",t:"track 6.",hide:true},
+{no:242,g:"女性",t:"track 7.",hide:true},
+{no:243,g:"女性",t:"track.",hide:true},
+{no:244,g:"男性",t:"This train will taminate at this station.",hide:true},
+{no:245,g:"女性",t:"This train will taminate at this station.",hide:true},
+{no:246,g:"男性",t:"This train will consist of",hide:true},
+{no:247,g:"女性",t:"This train will consist of",hide:true},
+{no:248,g:"男性",t:"4 cars.",hide:true},
+{no:249,g:"女性",t:"4 cars.",hide:true},
+{no:250,g:"男性",t:"6 cars.",hide:true},
+{no:251,g:"女性",t:"6 cars.",hide:true},
+{no:252,g:"男性",t:"7 cars.",hide:true},
+{no:253,g:"女性",t:"7 cars.",hide:true},
+{no:254,g:"男性",t:"8 cars.",hide:true},
+{no:255,g:"女性",t:"8 cars.",hide:true},
+{no:256,g:"男性",t:"10 cars.",hide:true},
+{no:257,g:"女性",t:"10 cars.",hide:true},
+{no:258,g:"男性",t:"For your safety",hide:true},
+{no:259,g:"女性",t:"For your safety",hide:true},
+{no:260,g:"男性",t:"Please stand behind yellow warning blocls.",hide:true},
+{no:261,g:"女性",t:"Please stand behind yellow warning blocls.",hide:true},
+{no:262,g:"男性",t:"For your information,\\nIt is not possible board this train.",hide:true},
+{no:263,g:"女性",t:"For your information,\\nIt is not possible board this train.",hide:true},
+{no:264,g:"男性",t:"この電車は",hide:false},
+{no:265,g:"女性",t:"この電車は",hide:false},
+{no:266,g:"男性",t:"途中",hide:false},
+{no:267,g:"女性",t:"途中",hide:false},
+{no:268,g:"男性",t:"終点",hide:false},
+{no:269,g:"女性",t:"終点",hide:false},
+{no:270,g:"男性",t:"鷺ノ宮で",hide:false},
+{no:271,g:"女性",t:"鷺ノ宮で",hide:false},
+{no:272,g:"男性",t:"上石神井で",hide:false},
+{no:273,g:"女性",t:"上石神井で",hide:false},
+{no:274,g:"男性",t:"田無で",hide:false},
+{no:275,g:"女性",t:"田無で",hide:false},
+{no:276,g:"男性",t:"小平で",hide:false},
+{no:277,g:"女性",t:"小平で",hide:false},
+{no:278,g:"男性",t:"東村山で",hide:false},
+{no:279,g:"女性",t:"東村山で",hide:false},
+{no:280,g:"男性",t:"所沢で",hide:false},
+{no:281,g:"女性",t:"所沢で",hide:false},
+{no:282,g:"男性",t:"新所沢で",hide:false},
+{no:283,g:"女性",t:"新所沢で",hide:false},
+{no:284,g:"男性",t:"萩山で",hide:false},
+{no:285,g:"女性",t:"萩山で",hide:false},
+{no:286,g:"男性",t:"玉川上水で",hide:false},
+{no:287,g:"女性",t:"玉川上水で",hide:false},
+{no:288,g:"男性",t:"練馬で",hide:false},
+{no:289,g:"女性",t:"練馬で",hide:false},
+{no:290,g:"男性",t:"石神井公園で",hide:false},
+{no:291,g:"女性",t:"石神井公園で",hide:false},
+{no:292,g:"男性",t:"保谷で",hide:false},
+{no:293,g:"男性",t:"ひばりケ丘で",hide:false},
+{no:294,g:"女性",t:"ひばりケ丘で",hide:false},
+{no:295,g:"女性",t:"東久留米で",hide:false},
+{no:296,g:"男性",t:"清瀬で",hide:false},
+{no:297,g:"男性",t:"西所沢で",hide:false},
+{no:298,g:"女性",t:"西所沢で",hide:false},
+{no:299,g:"男性",t:"小手指で",hide:false},
+{no:300,g:"女性",t:"小手指で",hide:false},
+{no:301,g:"男性",t:"入間市で",hide:false},
+{no:302,g:"女性",t:"入間市で",hide:false},
+{no:303,g:"男性",t:"飯能で",hide:false},
+{no:304,g:"女性",t:"飯能で",hide:false},
+{no:305,g:"男性",t:"西武新宿ゆきに",hide:false},
+{no:306,g:"女性",t:"西武新宿ゆきに",hide:false},
+{no:307,g:"男性",t:"田無ゆきに",hide:false},
+{no:308,g:"女性",t:"小平ゆきに",hide:false},
+{no:309,g:"男性",t:"所沢ゆきに",hide:false},
+{no:310,g:"女性",t:"所沢ゆきに",hide:false},
+{no:311,g:"男性",t:"新所沢ゆきに",hide:false},
+{no:312,g:"女性",t:"新所沢ゆきに",hide:false},
+{no:313,g:"男性",t:"本川越ゆきに",hide:false},
+{no:314,g:"女性",t:"本川越ゆきに",hide:false},
+{no:315,g:"男性",t:"玉川上水ゆきに",hide:false},
+{no:316,g:"女性",t:"玉川上水ゆきに",hide:false},
+{no:317,g:"男性",t:"拝島ゆきに",hide:false},
+{no:318,g:"女性",t:"拝島ゆきに",hide:false},
+{no:319,g:"男性",t:"多摩湖ゆきに",hide:false},
+{no:320,g:"女性",t:"多摩湖ゆきに",hide:false},
+{no:321,g:"男性",t:"池袋ゆきに",hide:false},
+{no:322,g:"女性",t:"池袋ゆきに",hide:false},
+{no:323,g:"男性",t:"石神井公園ゆきに",hide:false},
+{no:324,g:"女性",t:"石神井公園ゆきに",hide:false},
+{no:325,g:"男性",t:"保谷ゆきに",hide:false},
+{no:326,g:"男性",t:"清瀬ゆきに",hide:false},
+{no:327,g:"女性",t:"清瀬ゆきに",hide:false},
+{no:328,g:"男性",t:"小手指ゆきに",hide:false},
+{no:329,g:"女性",t:"小手指ゆきに",hide:false},
+{no:330,g:"男性",t:"飯能ゆきに",hide:false},
+{no:331,g:"女性",t:"飯能ゆきに",hide:false},
+{no:332,g:"男性",t:"吾野ゆきに",hide:false},
+{no:333,g:"男性",t:"長瀞ゆきに",hide:false},
+{no:334,g:"女性",t:"渋谷・横浜方面 元町・中華街ゆきに",hide:false},
+{no:335,g:"女性",t:"新木場ゆきに",hide:false},
+{no:336,g:"男性",t:"お乗換えください。",hide:true},
+{no:337,g:"女性",t:"お乗換えください。",hide:true},
+{no:338,g:"男性",t:"お乗り継ぎができます。",hide:true},
+{no:339,g:"女性",t:"お乗り継ぎができます。",hide:true},
+{no:340,g:"男性",t:"接続します。",hide:true},
+{no:341,g:"女性",t:"接続します。",hide:true},
+{no:342,g:"男性",t:"西武新宿ゆき",hide:false},
+{no:343,g:"女性",t:"西武新宿ゆき",hide:false},
+{no:344,g:"男性",t:"上石神井ゆき",hide:false},
+{no:345,g:"女性",t:"上石神井ゆき",hide:false},
+{no:346,g:"女性",t:"小平ゆき",hide:false},
+{no:347,g:"男性",t:"東村山ゆき",hide:false},
+{no:348,g:"女性",t:"東村山ゆき",hide:false},
+{no:349,g:"女性",t:"所沢ゆきに",hide:false},
+{no:350,g:"男性",t:"新所沢ゆき",hide:false},
+{no:351,g:"女性",t:"新所沢ゆき",hide:false},
+{no:352,g:"男性",t:"本川越ゆき",hide:false},
+{no:353,g:"女性",t:"本川越ゆき",hide:false},
+{no:354,g:"男性",t:"拝島ゆき",hide:false},
+{no:355,g:"女性",t:"拝島ゆき",hide:false},
+{no:356,g:"男性",t:"国分寺ゆき",hide:false},
+{no:357,g:"女性",t:"国分寺ゆき",hide:false},
+{no:358,g:"女性",t:"萩山ゆき",hide:false},
+{no:359,g:"女性",t:"多摩湖ゆきに",hide:false},
+{no:360,g:"男性",t:"西武園ゆき",hide:false},
+{no:361,g:"女性",t:"西武園ゆき",hide:false},
+{no:362,g:"女性",t:"池袋ゆき",hide:false},
+{no:363,g:"男性",t:"豊島園ゆき",hide:false},
+{no:364,g:"女性",t:"豊島園ゆき",hide:false},
+{no:365,g:"男性",t:"保谷ゆき",hide:false},
+{no:366,g:"女性",t:"保谷ゆき",hide:false},
+{no:367,g:"女性",t:"西所沢ゆき",hide:false},
+{no:368,g:"男性",t:"小手指ゆき",hide:false},
+{no:369,g:"女性",t:"小手指ゆき",hide:false},
+{no:370,g:"男性",t:"飯能ゆき",hide:false},
+{no:371,g:"女性",t:"飯能ゆき",hide:false},
+{no:372,g:"男性",t:"吾野ゆき",hide:false},
+{no:373,g:"女性",t:"吾野ゆき",hide:false},
+{no:374,g:"男性",t:"西武秩父ゆき",hide:false},
+{no:375,g:"女性",t:"西武秩父ゆき",hide:false},
+{no:376,g:"男性",t:"西武球場前ゆき",hide:false},
+{no:377,g:"女性",t:"西武球場前ゆき",hide:false},
+{no:378,g:"女性",t:"新木場ゆき",hide:false},
+{no:379,g:"女性",t:"是政ゆき",hide:false},
+{no:380,g:"男性",t:"三峰口",hide:false},
+{no:381,g:"女性",t:"三峰口",hide:false},
+{no:382,g:"女性",t:"三峰口ゆき",hide:false},
+{no:383,g:"女性",t:"長瀞ゆきです。",hide:false},
+{no:384,g:"男性",t:"終電車に",hide:true},
+{no:385,g:"女性",t:"終電車に",hide:true},
+{no:386,g:"男性",t:"終電車に接続します。",hide:true},
+{no:387,g:"女性",t:"終電車に接続します。",hide:true},
+{no:388,g:"男性",t:"終電車です。",hide:true},
+{no:389,g:"女性",t:"終電車です。",hide:true},
+{no:390,g:"男性",t:"西武新宿へ",hide:false},
+{no:391,g:"女性",t:"西武新宿へ",hide:false},
+{no:392,g:"男性",t:"高田馬場へ",hide:false},
+{no:393,g:"女性",t:"高田馬場へ",hide:false},
+{no:394,g:"男性",t:"上石神井へ",hide:false},
+{no:395,g:"女性",t:"上石神井へ",hide:false},
+{no:396,g:"男性",t:"田無へ",hide:false},
+{no:397,g:"女性",t:"田無へ",hide:false},
+{no:398,g:"男性",t:"花小金井へ",hide:false},
+{no:399,g:"男性",t:"小平へ",hide:false},
+{no:400,g:"女性",t:"小平へ",hide:false},
+{no:401,g:"男性",t:"東村山へ",hide:false},
+{no:402,g:"女性",t:"東村山へ",hide:false},
+{no:403,g:"男性",t:"所沢へ",hide:false},
+{no:404,g:"女性",t:"所沢へ",hide:false},
+{no:405,g:"男性",t:"新所沢へ",hide:false},
+{no:406,g:"女性",t:"新所沢へ",hide:false},
+{no:407,g:"男性",t:"狭山市へ",hide:false},
+{no:408,g:"女性",t:"狭山市へ",hide:false},
+{no:409,g:"男性",t:"本川越へ",hide:false},
+{no:410,g:"女性",t:"本川越へ",hide:false},
+{no:411,g:"男性",t:"玉川上水へ",hide:false},
+{no:412,g:"男性",t:"拝島へ",hide:false},
+{no:413,g:"女性",t:"拝島へ",hide:false},
+{no:414,g:"男性",t:"多摩湖へ",hide:false},
+{no:415,g:"男性",t:"池袋へ",hide:false},
+{no:416,g:"女性",t:"池袋へ",hide:false},
+{no:417,g:"男性",t:"練馬へ",hide:false},
+{no:418,g:"女性",t:"練馬へ",hide:false},
+{no:419,g:"女性",t:"豊島園へ",hide:false},
+{no:420,g:"男性",t:"石神井公園へ",hide:false},
+{no:421,g:"女性",t:"石神井公園へ",hide:false},
+{no:422,g:"男性",t:"大泉学園へ",hide:false},
+{no:423,g:"女性",t:"大泉学園へ",hide:false},
+{no:424,g:"男性",t:"保谷へ",hide:false},
+{no:425,g:"女性",t:"保谷へ",hide:false},
+{no:426,g:"男性",t:"ひばりケ丘へ",hide:false},
+{no:427,g:"女性",t:"ひばりケ丘へ",hide:false},
+{no:428,g:"男性",t:"東久留米へ",hide:false},
+{no:429,g:"女性",t:"東久留米へ",hide:false},
+{no:430,g:"男性",t:"清瀬へ",hide:false},
+{no:431,g:"女性",t:"清瀬へ",hide:false},
+{no:432,g:"男性",t:"小手指へ",hide:false},
+{no:433,g:"女性",t:"小手指へ",hide:false},
+{no:434,g:"男性",t:"入間市へ",hide:false},
+{no:435,g:"女性",t:"入間市へ",hide:false},
+{no:436,g:"男性",t:"飯能へ",hide:false},
+{no:437,g:"女性",t:"飯能へ",hide:false},
+{no:438,g:"男性",t:"横瀬へ",hide:false},
+{no:439,g:"女性",t:"横瀬へ",hide:false},
+{no:440,g:"男性",t:"お急ぎの方は",hide:true},
+{no:441,g:"女性",t:"お急ぎの方は",hide:true},
+{no:442,g:"男性",t:"お急ぎの方は、次に",hide:true},
+{no:443,g:"女性",t:"お急ぎの方は、次に",hide:true},
+{no:444,g:"男性",t:"お急ぎの方はこの電車をご利用ください。",hide:true},
+{no:445,g:"女性",t:"お急ぎの方はこの電車をご利用ください。",hide:true},
+{no:446,g:"男性",t:"1番ホームから発車する",hide:false},
+{no:447,g:"女性",t:"1番ホームから発車する",hide:false},
+{no:448,g:"男性",t:"2番ホームから発車する",hide:false},
+{no:449,g:"女性",t:"2番ホームから発車する",hide:false},
+{no:450,g:"男性",t:"3番ホームから発車する",hide:false},
+{no:451,g:"女性",t:"3番ホームから発車する",hide:false},
+{no:452,g:"男性",t:"4番ホームから発車する",hide:false},
+{no:453,g:"女性",t:"4番ホームから発車する",hide:false},
+{no:454,g:"男性",t:"5番ホームから発車する",hide:false},
+{no:455,g:"女性",t:"5番ホームから発車する",hide:false},
+{no:456,g:"女性",t:"6番ホームから発車する",hide:false},
+{no:457,g:"女性",t:"特急ホームから発車する",hide:false},
+{no:458,g:"男性",t:"準急を",hide:false},
+{no:459,g:"女性",t:"準急を",hide:false},
+{no:460,g:"男性",t:"快速を",hide:false},
+{no:461,g:"女性",t:"快速を",hide:false},
+{no:462,g:"男性",t:"急行を",hide:false},
+{no:463,g:"女性",t:"急行を",hide:false},
+{no:464,g:"男性",t:"通勤急行を",hide:false},
+{no:465,g:"女性",t:"通勤急行を",hide:false},
+{no:466,g:"男性",t:"快速急行を",hide:false},
+{no:467,g:"女性",t:"快速急行を",hide:false},
+{no:468,g:"男性",t:"Fライナー 快速急行を",hide:false},
+{no:469,g:"女性",t:"Fライナー 快速急行を",hide:false},
+{no:470,g:"男性",t:"Sトレインを",hide:false},
+{no:471,g:"女性",t:"Sトレインを",hide:false},
+{no:472,g:"男性",t:"特急を",hide:false},
+{no:473,g:"女性",t:"特急を",hide:false},
+{no:474,g:"男性",t:"拝島ライナーを",hide:false},
+{no:475,g:"女性",t:"拝島ライナーを",hide:false},
+{no:476,g:"男性",t:"ご利用ください。",hide:true},
+{no:477,g:"女性",t:"ご利用ください。",hide:true},
+{no:478,g:"男性",t:"この駅を出ますと",hide:true},
+{no:479,g:"女性",t:"この駅を出ますと",hide:true},
+{no:480,g:"男性",t:"次は",hide:true},
+{no:481,g:"女性",t:"次は",hide:true},
+{no:482,g:"男性",t:"次は終点",hide:true},
+{no:483,g:"女性",t:"次は終点",hide:true},
+{no:484,g:"男性",t:"西武新宿に",hide:false},
+{no:485,g:"女性",t:"西武新宿に",hide:false},
+{no:486,g:"男性",t:"高田馬場",hide:false},
+{no:487,g:"女性",t:"高田馬場",hide:false},
+{no:488,g:"女性",t:"高田馬場に",hide:false},
+{no:489,g:"女性",t:"高田馬場の順に",hide:false},
+{no:490,g:"男性",t:"鷺ノ宮",hide:false},
+{no:491,g:"女性",t:"鷺ノ宮",hide:false},
+{no:492,g:"女性",t:"鷺ノ宮の順に",hide:false},
+{no:493,g:"男性",t:"上石神井",hide:false},
+{no:494,g:"女性",t:"上石神井",hide:false},
+{no:495,g:"男性",t:"上石神井から",hide:false},
+{no:496,g:"女性",t:"上石神井から",hide:false},
+{no:497,g:"男性",t:"上石神井までの",hide:false},
+{no:498,g:"女性",t:"上石神井までの",hide:false},
+{no:499,g:"女性",t:"上石神井の順に",hide:false},
+{no:500,g:"男性",t:"田無",hide:false},
+{no:501,g:"女性",t:"田無",hide:false},
+{no:502,g:"男性",t:"田無から",hide:false},
+{no:503,g:"女性",t:"田無から",hide:false},
+{no:504,g:"男性",t:"田無までの",hide:false},
+{no:505,g:"女性",t:"田無までの",hide:false},
+{no:506,g:"男性",t:"田無に",hide:false},
+{no:507,g:"女性",t:"田無に",hide:false},
+{no:508,g:"男性",t:"東村山",hide:false},
+{no:509,g:"女性",t:"東村山",hide:false},
+{no:510,g:"男性",t:"東村山に",hide:false},
+{no:511,g:"男性",t:"所沢",hide:false},
+{no:512,g:"女性",t:"所沢",hide:false},
+{no:513,g:"女性",t:"所沢までの",hide:false},
+{no:514,g:"男性",t:"所沢から",hide:false},
+{no:515,g:"女性",t:"所沢から",hide:false},
+{no:516,g:"男性",t:"所沢に",hide:false},
+{no:517,g:"女性",t:"所沢に",hide:false},
+{no:518,g:"女性",t:"新所沢",hide:false},
+{no:519,g:"女性",t:"新所沢に",hide:false},
+{no:520,g:"女性",t:"狭山市",hide:false},
+{no:521,g:"女性",t:"狭山市に",hide:false},
+{no:522,g:"男性",t:"本川越に",hide:false},
+{no:523,g:"男性",t:"池袋に",hide:false},
+{no:524,g:"女性",t:"池袋に",hide:false},
+{no:525,g:"女性",t:"新桜台",hide:false},
+{no:526,g:"女性",t:"小竹向原に",hide:false},
+{no:527,g:"男性",t:"練馬",hide:false},
+{no:528,g:"女性",t:"練馬",hide:false},
+{no:529,g:"女性",t:"練馬の順に",hide:false},
+{no:530,g:"男性",t:"石神井公園",hide:false},
+{no:531,g:"女性",t:"石神井公園",hide:false},
+{no:532,g:"男性",t:"石神井公園までの",hide:false},
+{no:533,g:"女性",t:"石神井公園までの",hide:false},
+{no:534,g:"男性",t:"石神井公園から",hide:false},
+{no:535,g:"女性",t:"石神井公園から",hide:false},
+{no:536,g:"男性",t:"石神井公園に",hide:false},
+{no:537,g:"女性",t:"石神井公園に",hide:false},
+{no:538,g:"女性",t:"大泉学園",hide:false},
+{no:539,g:"女性",t:"大泉学園までの",hide:false},
+{no:540,g:"女性",t:"保谷",hide:false},
+{no:541,g:"男性",t:"ひばりケ丘",hide:false},
+{no:542,g:"女性",t:"ひばりケ丘",hide:false},
+{no:543,g:"女性",t:"ひばりケ丘までの",hide:false},
+{no:544,g:"男性",t:"ひばりケ丘から",hide:false},
+{no:545,g:"女性",t:"ひばりケ丘から",hide:false},
+{no:546,g:"女性",t:"東久留米",hide:false},
+{no:547,g:"男性",t:"小手指",hide:false},
+{no:548,g:"女性",t:"小手指",hide:false},
+{no:549,g:"男性",t:"小手指に",hide:false},
+{no:550,g:"男性",t:"入間市",hide:false},
+{no:551,g:"女性",t:"入間市",hide:false},
+{no:552,g:"女性",t:"入間市に",hide:false},
+{no:553,g:"男性",t:"飯能に",hide:false},
+{no:554,g:"女性",t:"飯能に",hide:false},
+{no:555,g:"女性",t:"横瀬に",hide:false},
+{no:556,g:"女性",t:"西武秩父に",hide:false},
+{no:557,g:"男性",t:"各駅と",hide:true},
+{no:558,g:"女性",t:"各駅と",hide:true},
+{no:559,g:"男性",t:"とまります。",hide:true},
+{no:560,g:"女性",t:"とまります。",hide:true},
+{no:561,g:"男性",t:"各駅にとまります。",hide:true},
+{no:562,g:"女性",t:"各駅にとまります。",hide:true},
+{no:563,g:"女性",t:"この電車は全席指定です。\\n指定券をお持ちでないお客様はご乗車いただけません。",hide:false},
+{no:564,g:"男性",t:"この電車には、乗車券のみでご乗車できます。",hide:false},
+{no:565,g:"男性",t:"ご乗車の方は",hide:true},
+{no:566,g:"女性",t:"ご乗車の方は",hide:true},
+{no:567,g:"男性",t:"１番ホームで",hide:false},
+{no:568,g:"女性",t:"1番ホームで",hide:false},
+{no:569,g:"男性",t:"2番ホームで",hide:false},
+{no:570,g:"女性",t:"2番ホームで",hide:false},
+{no:571,g:"女性",t:"3番ホームで",hide:false},
+{no:572,g:"男性",t:"4番ホームで",hide:false},
+{no:573,g:"女性",t:"4番ホームで",hide:false},
+{no:574,g:"女性",t:"5番ホームで",hide:false},
+{no:575,g:"男性",t:"お待ちください。",hide:true},
+{no:576,g:"女性",t:"お待ちください。",hide:true},
+{no:577,g:"女性",t:"前の4両が",hide:false},
+{no:578,g:"女性",t:"後ろの4両が",hide:false},
+{no:579,g:"女性",t:"有楽町線内では",hide:false},
+{no:580,g:"女性",t:"副都心線内では",hide:false},
+{no:581,g:"女性",t:"各駅停車に",hide:false},
+{no:582,g:"女性",t:"急行に",hide:false},
+{no:583,g:"女性",t:"Fライナー急行に",hide:false},
+{no:584,g:"女性",t:"なります。",hide:true}];
+// 表（Excel）都合の改行表現を除去して一続きの文面にする
+PARTS.forEach(p=>{ p.t = p.t.replace(/\\n/g,"").replace(/\r?\n/g,""); });
+const LINES=[["新宿線",["西武新宿","高田馬場","下落合","中井","新井薬師前","沼袋","野方","都立家政","鷺ノ宮","下井草","井荻","上井草","上石神井","武蔵関","東伏見","西武柳沢","田無","花小金井","小平","久米川","東村山","所沢","航空公園","新所沢","入曽","狭山市","新狭山","南大塚","本川越"]],["拝島線",["小平","萩山","小川","東大和市","玉川上水","武蔵砂川","西武立川","拝島"]],["国分寺線",["国分寺","恋ヶ窪","鷹の台","小川","東村山"]],["西武園線",["東村山","西武園"]],["多摩湖線",["国分寺","一橋学園","青梅街道","八坂","武蔵大和","多摩湖"]],["多摩川線",["武蔵境"]],["池袋線",["池袋","椎名町","東長崎","江古田","桜台","練馬","中村橋","富士見台","練馬高野台","石神井公園","大泉学園","保谷","ひばりヶ丘","東久留米","清瀬","秋津","所沢","西所沢","小手指","狭山ヶ丘","武蔵藤沢","稲荷山公園","入間市","仏子","元加治","飯能","東飯能"]],["豊島線",["練馬","豊島園"]],["西武秩父線",["西武秩父"]],["西武有楽町線",["新桜台","練馬"]],["狭山線",["西所沢","下山口","西武球場前"]]];
+const DESTLINES=[["新宿線系",["西武新宿ゆき","上石神井ゆき","田無ゆき","小平ゆき","所沢ゆき","新所沢ゆき","本川越ゆき","玉川上水ゆき","拝島ゆき","国分寺ゆき","萩山ゆき","多摩湖ゆき","西武園ゆき"]],["池袋線系",["池袋ゆき","豊島園ゆき","石神井公園ゆき","保谷ゆき","清瀬ゆき","西所沢ゆき","小手指ゆき","飯能ゆき","吾野ゆき","西武秩父ゆき","三峰口・長瀞ゆき","三峰口ゆき","西武球場前ゆき","小竹向原ゆき","豊洲ゆき","新木場ゆき","武蔵小杉ゆき","元住吉ゆき","菊名ゆき","横浜ゆき","渋谷・横浜方面 元町・中華街ゆき"]],["多摩川線",["是政ゆき"]]];
+const HOME_LABEL = h => (h==="ホーム番号なし") ? "" : "#"+h.replace(/ホーム$/,"").replace(/番$/,"");
+
+// ---- 初期化 ----
+const $ = id => document.getElementById(id);
+const stationSel=$("station"), homeSel=$("home"), typeSel=$("type"), destSel=$("dest");
+LINES.forEach(([line,sts])=>{
+  const og=document.createElement("optgroup"); og.label=line;
+  sts.forEach(s=>og.appendChild(new Option(s,s)));
+  stationSel.appendChild(og);
+});
+TYPES.forEach(([full,abbr])=>typeSel.add(new Option(abbr,full)));
+DESTLINES.forEach(([line,ds])=>{
+  const og=document.createElement("optgroup"); og.label=line;
+  ds.forEach(d=>og.appendChild(new Option(d.replace(/ゆき$/,""),d)));
+  destSel.appendChild(og);
+});
+destSel.add(new Option("",""));
+
+let currentGender="";
+
+stationSel.onchange=()=>{
+  homeSel.innerHTML='<option value="">ホーム</option>';
+  (STATIONS[stationSel.value]||[]).forEach(o=>homeSel.add(new Option(o.h==="ホーム番号なし"?"ホーム":o.h, o.h)));
+  currentGender=""; chosen=[]; updateGender(); renderSelected(); render();
+};
+homeSel.onchange=()=>{ chosen=[]; updateGender(); renderSelected(); render(); };
+typeSel.onchange=render;
+destSel.onchange=render;
+
+function updateGender(){
+  const st=STATIONS[stationSel.value]||[];
+  const found=st.find(o=>o.h===homeSel.value);
+  const chip=$("genderChip");
+  if(!found || found.g==="ー"){ currentGender=found&&found.g==="ー"?"ー":""; }
+  else currentGender=found.g;
+  if(found && found.g==="ー"){
+    chip.style.display="inline-flex";
+    $("genderDot").style.background="var(--gray)";
+    $("genderText").textContent="放送設備なし";
+  } else if(currentGender){
+    chip.style.display="inline-flex";
+    $("genderDot").style.background=currentGender==="男性"?"var(--male)":"var(--female)";
+    $("genderText").textContent=currentGender==="男性"?"男性ホーム":"女性ホーム";
+  } else chip.style.display="none";
+}
+
+// ---- 選んだパーツの一覧（配列・同じNo重複可）----
+let chosen=[];
+function renderSelected(){
+  const box=$("selectedList"); box.innerHTML="";
+  if(chosen.length===0){
+    box.innerHTML="";
+    return;
+  }
+  const items=chosen.map((no,idx)=>({no,idx})).sort((a,b)=>a.no-b.no||a.idx-b.idx);
+  items.forEach(({no,idx})=>{
+    const p=PARTS.find(x=>x.no===no); if(!p) return;
+    const col=p.g==="男性"?"var(--male)":"var(--female)";
+    const row=document.createElement("div"); row.className="sel-item";
+    row.innerHTML=
+      "<span class='sel-no'>No."+p.no+"</span>"+
+      "<span class='sel-g' style='background:"+col+"'></span>"+
+      "<span class='sel-t'>"+p.t+"</span>"+
+      (p.hide?"<span class='sel-x'>除外</span>":"")+
+      "<button class='sel-del' aria-label='削除'>×</button>";
+    row.querySelector(".sel-del").onclick=()=>{ chosen.splice(idx,1); renderSelected(); render(); updateCount(); };
+    box.appendChild(row);
+  });
+}
+renderSelected();
+
+// ---- 出力 ----
+function selectedParts(){
+  return chosen.map(no=>PARTS.find(p=>p.no===no)).filter(Boolean)
+               .slice().sort((a,b)=>a.no-b.no);
+}
+function headingLine(){
+  const st=stationSel.value, h=homeSel.value, t=typeSel.selectedOptions[0]?.text||"", d=destSel.value;
+  if(!st||!h) return "";
+  let head=st+HOME_LABEL(h);
+  if(t&&t!=="種別") head+=" "+t;
+  if(d) head+=" "+d;
+  return head;
+}
+function render(){
+  const parts=selectedParts();
+  const head=headingLine();
+  // X（🚹/🚺を先頭に一度、文面を横に連ねる）
+  const xparts=parts.filter(p=>!p.hide);
+  let x="";
+  if(head){
+    x=head+"\n\n";
+    if(xparts.length){
+      const m=xparts[0].g==="男性"?"🚹":"🚺";
+      x+=m+xparts.map(p=>"「"+p.t+"」").join("")+"\n\n";
+    }
+    x+="ゲット！";
+  }
+  const xo=$("xout"); xo.value=x; autoGrow(xo);
+  // Instagram（番号を半角中黒でつなぐ）
+  let ig="";
+  if(head && parts.length){
+    ig="No."+parts.map(p=>p.no).join("･")+"（"+stationSel.value+HOME_LABEL(homeSel.value)+"）";
+  }
+  const io=$("igout"); io.value=ig; autoGrow(io);
+}
+function autoGrow(el){ el.style.height="auto"; el.style.height=(el.scrollHeight)+"px"; }
+render();
+
+// ---- コピー ----
+document.querySelectorAll(".copy-btn").forEach(btn=>{
+  btn.onclick=()=>{
+    const txt=$(btn.dataset.target).value;
+    if(!txt.trim()) return;
+    navigator.clipboard.writeText(txt).then(()=>{
+      btn.textContent="コピー済"; btn.classList.add("copied");
+      setTimeout(()=>{btn.textContent="コピー";btn.classList.remove("copied")},1200);
+    });
+  };
+});
+
+// ---- 対照表（ホーム性別で絞り、タップで追加）----
+function buildTable(filter=""){
+  const tb=$("refTable").querySelector("tbody");
+  tb.innerHTML="";
+  const f=filter.trim();
+  let list=PARTS.slice();
+  if(currentGender && currentGender!=="ー"){ list=list.filter(p=>p.g===currentGender); }
+  list.filter(p=> !f || p.t.includes(f) || String(p.no).includes(f))
+      .sort((a,b)=>a.no-b.no)
+      .forEach(p=>{
+    const tr=document.createElement("tr"); tr.className="tbl-row";
+    const col=p.g==="男性"?"var(--male)":"var(--female)";
+    tr.innerHTML="<td>"+p.no+"</td>"+
+      "<td><span class='g-dot' style='background:"+col+"'></span></td>"+
+      "<td>"+p.t+"</td>"+
+      "<td>"+(p.hide?"<span class='x-mark'>除外</span>":"")+"</td>";
+    tr.onclick=()=>{
+      chosen.push(p.no); renderSelected(); render(); updateCount();
+      showToast(p);
+    };
+    tb.appendChild(tr);
+  });
+}
+function updateCount(){
+  const el=$("selCount"); if(el) el.textContent=chosen.length+"件";
+}
+let toastTimer=null;
+function showToast(p){
+  const t=$("toast");
+  $("toastText").textContent="追加しました";
+  t.style.display="flex";
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{ t.style.display="none"; },2500);
+}
+$("toastUndo").onclick=()=>{
+  if(chosen.length>0){ chosen.pop(); renderSelected(); render(); updateCount(); }
+  $("toast").style.display="none";
+  if(toastTimer) clearTimeout(toastTimer);
+};
+$("openTable").onclick=()=>{
+  if(!stationSel.value || !homeSel.value){ alert("先に駅とホームを選んでください。"); return; }
+  if(currentGender==="ー"){ alert("このホームは放送設備がないため、パーツを選べません。"); return; }
+  buildTable($("tableSearch").value);
+  updateCount();
+  $("tableOverlay").style.display="flex";
+};
+$("closeTable").onclick=()=>{ $("tableOverlay").style.display="none"; };
+$("tableOverlay").onclick=e=>{ if(e.target===$("tableOverlay")) $("tableOverlay").style.display="none"; };
+$("tableSearch").oninput=()=>buildTable($("tableSearch").value);
+</script>
+</body>
+</html>
